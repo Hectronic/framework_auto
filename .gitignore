@@ -1,0 +1,41 @@
+# Maven / Java
+target/
+reports/
+*.jar
+*.war
+*.ear
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+.DS_Store
+Thumbs.db
+
+# Node / Console
+console/node_modules/
+console/dist/
+console/public/screenshots/
+npm-debug.log*
+
+# Python / Tools
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+tools/.venv/
+tools/workspace/
+*.egg-info/
+.pytest_cache/
+
+# Runtime artifacts & logs
+screenshots/
+.screenshots/
+*.log
+out.txt
+out2.txt
+output.txt

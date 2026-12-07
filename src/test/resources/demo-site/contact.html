@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>framework_auto Demo Contact</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    .result-box { margin-top: 1rem; padding: 0.75rem; border: 1px solid #3a3; }
+  </style>
+</head>
+<body>
+  <h1 data-test-id="contact-heading">Contact Us</h1>
+
+  <form id="demo-contact-form" onsubmit="event.preventDefault(); submitDemoForm();">
+    <div>
+      <label for="demo-name">Name</label>
+      <input id="demo-name" type="text" value="Initial Name">
+    </div>
+    <div>
+      <label for="demo-email">Email</label>
+      <input id="demo-email" name="demo-email" type="email">
+    </div>
+    <div>
+      <label for="demo-topic">Topic</label>
+      <select id="demo-topic">
+        <option value="general">General</option>
+        <option value="support">Support</option>
+        <option value="sales">Sales</option>
+      </select>
+    </div>
+    <button data-test-id="demo-submit" type="submit">Send Message</button>
+  </form>
+
+  <div id="demo-result" class="result-box pending" style="display:none;"></div>
+
+  <script>
+    function submitDemoForm() {
+      const name = document.getElementById('demo-name').value;
+      const email = document.getElementById('demo-email').value;
+      const select = document.getElementById('demo-topic');
+      const topic = select.options[select.selectedIndex].text;
+      const result = document.getElementById('demo-result');
+      result.className = 'result-box submitted';
+      result.textContent = 'Thank you, ' + name + ' (' + email + ') - ' + topic;
+      result.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

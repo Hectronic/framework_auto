@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "framework-auto-tools"
+version = "1.0.0"
+description = "HTML page analyzer, XPath locator generator, and Cucumber feature generator for framework_auto"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Hector Alvarez" }
+]
+dependencies = [
+    "beautifulsoup4==4.12.3",
+    "requests==2.31.0",
+    "PyYAML==6.0.1",
+]
+
+[project.optional-dependencies]
+spa = [
+    "playwright>=1.44.0",
+]
+selenium = [
+    "selenium>=4.20.0",
+]
+
+[project.scripts]
+framework-auto-tools = "src.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

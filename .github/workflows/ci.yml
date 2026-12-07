@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  java-framework:
+    name: Java Build & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run unit tests
+        run: mvn -B test
+
+      - name: Verify Cucumber step bindings (dry-run)
+        run: mvn -B test -Dtest=RunCucumberTest -Dcucumber.execution.dry-run=true
+
+      - name: Validate strict Javadoc
+        run: |
+          CP=$(mvn -B -q dependency:build-classpath -Dmdep.outputFile=/dev/stdout)
+          javadoc -d target/site/apidocs -Xdoclint:all -Werror -quiet \
+            -encoding UTF-8 -charset UTF-8 -classpath "$CP" \
+            $(find src/main/java -name '*.java')
+
+  e2e-local-demo:
+    name: Local Demo E2E Smoke (Headless Chrome Parallel)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run parallel headless Chrome E2E demo suite
+        run: |
+          mvn -B test -Dtest=RunLocalDemoE2ETest \
+            -Dbrowser=chrome \
+            -Dheadless=true \
+            -Dcucumber.execution.parallel.enabled=true \
+            -Dcucumber.execution.parallel.config.strategy=fixed \
+            -Dcucumber.execution.parallel.config.fixed.parallelism=2
+
+  python-tools:
+    name: Python Tools Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r tools/requirements.txt
+
+      - name: Run Python unit tests
+        run: bash tools/run_tests.sh
+
+  web-console:
+    name: Web Console Build, Tests & Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: console
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: console/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Express server syntax
+        run: node --check app.js && node --check server.js
+
+      - name: Run console backend tests
+        run: npm test
+
+      - name: Build Vue frontend
+        run: npm run build

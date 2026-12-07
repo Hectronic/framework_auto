@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>framework_auto Demo Home</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    .banner { padding: 1rem; background: #eef; margin-bottom: 1rem; border: 1px solid #99c; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="cookie-banner" class="banner">
+    <span>We use demo cookies.</span>
+    <button id="accept-cookie-consent" type="button" onclick="document.getElementById('cookie-banner').style.display='none'">Accept Cookies</button>
+  </div>
+
+  <header>
+    <h1 data-test-id="demo-heading">framework_auto Local Demo</h1>
+    <nav>
+      <a data-test-id="demo-nav-contact" href="/contact.html">Contact Form</a>
+      <a data-test-id="demo-popup-link" href="/popup.html" target="_blank" rel="noopener">Open Popup Tab</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Capabilities</h2>
+    <ul id="demo-list">
+      <li class="demo-item">PicoContainer DI</li>
+      <li class="demo-item">Multi-strategy Locators</li>
+      <li class="demo-item">Parallel JUnit 5 Runner</li>
+    </ul>
+  </section>
+
+  <section>
+    <button id="toggle-notice-btn" type="button" onclick="document.getElementById('secret-notice').style.display='none'">Hide Notice</button>
+    <p id="secret-notice">Temporary notice banner</p>
+  </section>
+
+  <section>
+    <button id="demo-alert-btn" type="button" onclick="alert('Hello from framework_auto!'); document.getElementById('alert-status').textContent='Alert accepted';">Trigger Alert</button>
+    <p id="alert-status">Idle</p>
+  </section>
+
+  <section>
+    <iframe id="demo-iframe" src="/frame.html" width="400" height="120"></iframe>
+  </section>
+</body>
+</html>
