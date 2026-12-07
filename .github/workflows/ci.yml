@@ -14,24 +14,17 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
           cache: 'maven'
 
-      - name: Run unit tests
-        run: mvn -B test
+      - name: Build, run unit tests, and package sources + strict Javadoc
+        run: mvn -B package
 
       - name: Verify Cucumber step bindings (dry-run)
         run: mvn -B test -Dtest=RunCucumberTest -Dcucumber.execution.dry-run=true
-
-      - name: Validate strict Javadoc
-        run: |
-          CP=$(mvn -B -q dependency:build-classpath -Dmdep.outputFile=/dev/stdout)
-          javadoc -d target/site/apidocs -Xdoclint:all -Werror -quiet \
-            -encoding UTF-8 -charset UTF-8 -classpath "$CP" \
-            $(find src/main/java -name '*.java')
 
   e2e-local-demo:
     name: Local Demo E2E Smoke (Headless Chrome Parallel)
@@ -40,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'

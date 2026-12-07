@@ -1,6 +1,8 @@
 # framework_auto
 
 [![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](./LICENSE)
+[![CI](https://github.com/Hectronic/framework_auto/actions/workflows/ci.yml/badge.svg)](https://github.com/Hectronic/framework_auto/actions/workflows/ci.yml)
+[![JitPack](https://jitpack.io/v/Hectronic/framework_auto.svg)](https://jitpack.io/#Hectronic/framework_auto)
 [![Java 17](https://img.shields.io/badge/Java-17-orange.svg)](./pom.xml)
 [![Selenium 4](https://img.shields.io/badge/Selenium-4.27-green.svg)](./pom.xml)
 [![Cucumber 7](https://img.shields.io/badge/Cucumber-7.20-brightgreen.svg)](./pom.xml)
@@ -63,6 +65,52 @@ framework_auto/
 ---
 
 ## Quick Start
+
+### Use as a Maven / Gradle Dependency
+
+#### Option A: JitPack (No Authentication Required)
+
+Add the JitPack repository and dependency to your project's `pom.xml`:
+
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.github.Hectronic</groupId>
+        <artifactId>framework_auto</artifactId>
+        <version>v1.0.0</version>
+    </dependency>
+</dependencies>
+```
+
+#### Option B: GitHub Packages (`me.hectoralvarez:framework-auto`)
+
+Add the repository to your `pom.xml` (with a GitHub token carrying `read:packages` in `~/.m2/settings.xml`):
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/Hectronic/framework_auto</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>me.hectoralvarez</groupId>
+        <artifactId>framework-auto</artifactId>
+        <version>1.0.0</version>
+    </dependency>
+</dependencies>
+```
+
+> **SLF4J Logging**: `slf4j-simple` is marked `<optional>true</optional>` so downstream projects can use their own SLF4J provider (Logback, Log4j 2, or `slf4j-simple`) without binding conflicts.
 
 ### 1. Run Java Unit Tests & Local E2E Smoke Suite
 

@@ -216,22 +216,50 @@ public class BookingSteps {
 
 ### 3.5 Reusing `framework_auto` as a Maven Library
 
-Because the core lives in `src/main/java`, another project can consume it as a Maven dependency:
+Because the core lives in `src/main/java` (with `slf4j-simple` marked `<optional>true</optional>` and sources + Javadoc jars attached on `package`), downstream Java projects can import it directly:
 
-1. Install locally (or publish to a Maven repository):
-   ```bash
-   mvn clean install
-   ```
-2. Add the dependency in the downstream project's `pom.xml`:
-   ```xml
-   <dependency>
-       <groupId>me.hectoralvarez</groupId>
-       <artifactId>framework-auto</artifactId>
-       <version>1.0.0-SNAPSHOT</version>
-   </dependency>
-   ```
-3. Provide project-specific `src/test/resources/config.properties`, `locators/locators.properties`, `url/uris.properties`, and `features/*.feature`.
-4. Point the downstream Cucumber runner's `glue` at both `me.hectoralvarez.automatedtests.framework.step_definitions` and your own step package.
+#### Option 1 — JitPack (Zero Auth)
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependency>
+    <groupId>com.github.Hectronic</groupId>
+    <artifactId>framework_auto</artifactId>
+    <version>v1.0.0</version>
+</dependency>
+```
+
+#### Option 2 — GitHub Packages (`me.hectoralvarez:framework-auto`)
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/Hectronic/framework_auto</url>
+    </repository>
+</repositories>
+
+<dependency>
+    <groupId>me.hectoralvarez</groupId>
+    <artifactId>framework-auto</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+Configure a GitHub personal access token with `read:packages` in `~/.m2/settings.xml` under `<server><id>github</id>...</server>`.
+
+#### Option 3 — Publishing Releases (GitHub Packages + JitPack + Optional Maven Central)
+Publishing a GitHub Release (`vX.Y.Z`) automatically triggers `.github/workflows/release.yml`:
+1. **`publish-github-packages`**: Runs `mvn -B clean deploy` to publish `.jar`, `-sources.jar`, and `-javadoc.jar` to GitHub Packages using `GITHUB_TOKEN`.
+2. **`warm-jitpack`**: Requests JitPack to pre-build `com.github.Hectronic:framework_auto:vX.Y.Z` using `jitpack.yml` (`openjdk17`).
+3. **`publish-maven-central` (optional)**: Activates automatically via `-Pcentral` (`maven-gpg-plugin` + `central-publishing-maven-plugin`) once repository secrets `CENTRAL_USERNAME`, `CENTRAL_PASSWORD`, `GPG_PRIVATE_KEY`, and `GPG_PASSPHRASE` are configured in GitHub Settings after verifying the `me.hectoralvarez` namespace on `central.sonatype.com`.
+
+#### Downstream Project Setup
+1. Provide project-specific `src/test/resources/config.properties`, `locators/locators.properties`, `url/uris.properties`, and `features/*.feature`.
+2. Point the downstream Cucumber runner's `glue` at both `me.hectoralvarez.automatedtests.framework.step_definitions` and your own step package.
 
 ---
 

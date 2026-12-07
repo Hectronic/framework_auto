@@ -42,11 +42,11 @@ A prioritized list of architectural, productivity, and quality improvements trac
 
 ---
 
-## P3 — Packaging, Quality Gates & Containerization (Upcoming)
+## P3 — Packaging, Quality Gates & Containerization
 
-### 8. Maven Quality Gates & Publishing Readiness
-- Add `maven-javadoc-plugin` (`-Xdoclint:all`), `jacoco-maven-plugin` (coverage reports), and Checkstyle/Spotless formatting checks to `pom.xml` and `.github/workflows/ci.yml`.
-- Add `<scm>`, `<developers>`, `maven-source-plugin`, and release profiles for publishing `me.hectoralvarez:framework-auto` to GitHub Packages or Maven Central.
+### 8. Maven Quality Gates & Publishing Readiness — **Partially Completed**
+- **Done**: Added `<url>`, `<scm>`, `<developers>`, `<issueManagement>`, `<distributionManagement>` (GitHub Packages), `maven-source-plugin`, strict `maven-javadoc-plugin` (`doclint=all`, `failOnWarnings=true`), optional `slf4j-simple`, `jitpack.yml`, `-Pcentral` profile (`maven-gpg-plugin` + `central-publishing-maven-plugin`), and automated `.github/workflows/release.yml`.
+- **Upcoming**: Add `jacoco-maven-plugin` coverage thresholds and Checkstyle/Spotless formatting enforcement.
 
 ### 9. One-Command Docker Environment
 - Provide a `Dockerfile` and `docker-compose.yml` bundling JDK 17, Maven, headless Chromium/Firefox, Python 3.12, and the Web Console so QAs and developers can launch the entire workspace with `docker compose up` without local toolchain setup.
